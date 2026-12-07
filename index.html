@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardSift – YouTube Lecture Slides & Whiteboard to PDF</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #fff; }
+
+    .hero { text-align: center; padding: 80px 0 64px; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; letter-spacing: -1px; }
+    .subtitle { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: #fff; border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+    .section-desc { color: var(--muted); text-align: center; max-width: 600px; margin: 0 auto 48px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 10px; color: #fff; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 760px; margin: 0 auto; }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured { border: 2px solid var(--primary); position: relative; }
+    .price { font-size: 36px; font-weight: 800; margin: 16px 0; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    ul.features { list-style: none; margin: 20px 0 28px; }
+    ul.features li { margin-bottom: 10px; font-size: 14px; color: #e2e8f0; }
+    ul.features li::before { content: "✓ "; color: var(--accent); font-weight: bold; }
+
+    .privacy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .privacy-box h2 { color: #fff; font-size: 22px; margin-bottom: 16px; }
+    .privacy-box h3 { color: #e2e8f0; font-size: 16px; margin: 20px 0 8px; }
+    footer { text-align: center; padding: 40px 0; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header style="background: #0f172a; color: #f8fafc; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b;">
+    <div style="font-size: 22px; font-weight: 800; color: #38bdf8;">BoardSift</div>
+    <nav style="display: flex; gap: 24px; font-size: 14px;">
+      <a href="#features" style="color: #cbd5e1; text-decoration: none;">Features</a>
+      <a href="#pricing" style="color: #cbd5e1; text-decoration: none;">Pricing</a>
+      <a href="#privacy" style="color: #cbd5e1; text-decoration: none;">Privacy Policy</a>
+      <a href="#terms" style="color: #cbd5e1; text-decoration: none;">Terms & Refunds</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 860px; margin: 0 auto; padding: 60px 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; line-height: 1.6;">
+
+    <!-- Hero Section -->
+    <section style="text-align: center; margin-bottom: 64px;">
+      <span style="background: #e0f2fe; color: #0284c7; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;">100% Local Processing • Chrome Extension</span>
+      <h1 style="font-size: 40px; font-weight: 800; color: #0f172a; margin: 20px 0 16px;">Turn YouTube Lectures & Whiteboards into Clean PDFs</h1>
+      <p style="font-size: 18px; color: #475569; max-width: 640px; margin: 0 auto 32px;">Automatically sift out duplicate frames, capture completed PPT slides and handwriting notes before erasure, and export a searchable PDF with clickable video timestamps.</p>
+      <div style="display: flex; gap: 16px; justify-content: center;">
+        <a href="https://polar.sh" target="_blank" style="background: #2563eb; color: #ffffff; padding: 14px 28px; border-radius: 8px; font-weight: 600; text-decoration: none;">Get BoardSift Pro ($9.99 Lifetime)</a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="margin-bottom: 64px; padding-top: 20px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Key Features</h2>
+      <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; list-style: none; padding: 0; margin-top: 24px;">
+        <li style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h3 style="margin-top: 0; color: #0f172a;">📊 PPT / Slide Mode</h3>
+          <p style="color: #475569; font-size: 15px; margin-bottom: 0;">Detects slide transitions automatically, waits for animations to finish, and deduplicates frames using perceptual hashing (pHash).</p>
+        </li>
+        <li style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h3 style="margin-top: 0; color: #0f172a;">✍️ Whiteboard & iPad Mode</h3>
+          <p style="color: #475569; font-size: 15px; margin-bottom: 0;">Tracks ink density in real time to capture the exact peak frame right before the instructor erases the board or flips the page.</p>
+        </li>
+        <li style="background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h3 style="margin-top: 0; color: #0f172a;">✂️ Custom ROI Crop & Timestamps</h3>
+          <p style="color: #475569; font-size: 15px; margin-bottom: 0;">Crop out webcam overlays cleanly. Every PDF page includes a clickable <code>[MM:SS]</code> link to jump back to that moment on YouTube.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="margin-bottom: 64px; padding-top: 20px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Simple, Transparent Pricing</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px;">
+        <div style="padding: 24px; border-radius: 12px; border: 1px solid #cbd5e1;">
+          <h3 style="margin-top: 0;">Free Starter</h3>
+          <p style="font-size: 28px; font-weight: 800; margin: 12px 0;">$0</p>
+          <p style="color: #475569; font-size: 15px;">Unlimited scanning & preview. Export clean PDFs up to <strong>10 pages per video</strong> for free.</p>
+        </div>
+        <div style="padding: 24px; border-radius: 12px; border: 2px solid #2563eb; background: #eff6ff;">
+          <h3 style="margin-top: 0; color: #1d4ed8;">BoardSift Pro (Lifetime)</h3>
+          <p style="font-size: 28px; font-weight: 800; margin: 12px 0; color: #0f172a;">$9.99 <span style="font-size: 14px; font-weight: 500; color: #475569;">one-time payment</span></p>
+          <p style="color: #334155; font-size: 15px;">Unlock <strong>unlimited PDF page exports</strong> forever across all lectures. Valid on up to <strong>3 desktop devices</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section id="privacy" style="margin-bottom: 64px; padding-top: 20px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Privacy Policy</h2>
+      <p style="color: #64748b; font-size: 14px;">Last Updated: December 2026</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">1. 100% Local Video & Image Processing</h3>
+      <p>BoardSift ("we", "our", or "the extension") is built with a privacy-first, local-only architecture. All video frame analysis, slide detection, image cropping, and PDF generation occur entirely locally within your web browser.</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">2. Information We Do Not Collect</h3>
+      <p>We do <strong>not</strong> collect, transmit, store, or sell any personal data, browsing history, YouTube account credentials, or extracted video frames on external servers.</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">3. Local Browser Storage</h3>
+      <p>The extension uses Chrome's local <code>storage</code> and <code>IndexedDB</code> APIs solely on your device to save your scan preferences, cache extracted slide images temporarily prior to PDF export, and store your optional Pro license activation state for offline use. You can clear this data at any time by clearing extension storage or uninstalling BoardSift.</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">4. Third-Party Services & License Verification</h3>
+      <ul>
+        <li><strong>YouTube (youtube.com):</strong> BoardSift operates locally on YouTube watch pages only when initiated by you. No video frames or audio are transmitted off your device.</li>
+        <li><strong>Polar.sh (api.polar.sh):</strong> If you choose to purchase and activate a BoardSift Pro license key, the extension transmits only your <strong>license key</strong> and a generic <strong>device platform label</strong> (e.g., <code>Chrome-MacIntel</code>) directly to Polar.sh's official license API solely to activate, validate, or deactivate your license.</li>
+      </ul>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">5. Contact & Support</h3>
+      <p>For support, license questions, or refund inquiries, please contact us at: <a href="mailto:kongguibin+boardsift@gmail.com" style="color: #2563eb;">kongguibin+boardsift@gmail.com</a></p>
+    </section>
+
+    <!-- Terms of Service & Refund Policy Section -->
+    <section id="terms" style="margin-bottom: 40px; padding-top: 20px;">
+      <h2 style="font-size: 28px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Terms of Service & Refund Policy</h2>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">1. Personal Study & Fair Use</h3>
+      <p>BoardSift is a note-taking productivity tool intended strictly for personal educational study and research. Users are responsible for complying with YouTube's Terms of Service and respecting content creators' copyrights when exporting slides for personal notes.</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">2. Lifetime License & Device Limit</h3>
+      <p>A BoardSift Pro lifetime license grants you perpetual access to unlimited PDF exports on up to <strong>3 personal desktop computers</strong>. You may deactivate a device anytime inside the extension or via your Polar.sh customer portal to transfer your activation slot to a new computer.</p>
+
+      <h3 style="font-size: 18px; color: #0f172a; margin-top: 24px;">3. 14-Day Refund Policy</h3>
+      <p>We offer a free tier (up to 10 pages per video) so you can test BoardSift on your lectures before purchasing. If you purchase BoardSift Pro and experience a technical issue that prevents the extension from functioning as described, contact <a href="mailto:kongguibin+boardsift@gmail.com" style="color: #2563eb;">kongguibin+boardsift@gmail.com</a> within <strong>14 days of purchase</strong> with your order details for a full refund.</p>
+    </section>
+
+  </main>
+
+  <footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 32px 24px; text-align: center; color: #64748b; font-size: 14px;">
+    <p style="margin: 0 0 8px;">© 2026 BoardSift. All rights reserved.</p>
+    <p style="margin: 0;">Support: <a href="mailto:kongguibin+boardsift@gmail.com" style="color: #475569;">kongguibin+boardsift@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
