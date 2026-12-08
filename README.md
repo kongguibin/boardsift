@@ -1,11 +1,12 @@
 # BoardSift
 
+**[Add to Chrome — Free](https://chromewebstore.google.com/detail/boardsift/pmdbmhcccmpdaklhaibigngghnlmnkai)** · [Website](https://kongguibin.github.io/boardsift/) · [Pricing](https://kongguibin.github.io/boardsift/#pricing) · [Privacy Policy](https://kongguibin.github.io/boardsift/#privacy) · Support: boardsift.support@gmail.com
+
 An educational study assistant. It captures online lecture slides and presentations from HTML5 videos (course players, webinars, web videos), processes them entirely in your browser, and saves a PDF with a timestamped contents page.
 
 ## Install
-1. Open `chrome://extensions` in Chrome and turn on Developer mode
-2. Click "Load unpacked" and select the `dist/` folder
-3. On a page with a video, click the BoardSift toolbar icon to show the panel; click again to hide it. Hiding does not stop a scan; moving to another page does
+1. Install [BoardSift from the Chrome Web Store](https://chromewebstore.google.com/detail/boardsift/pmdbmhcccmpdaklhaibigngghnlmnkai)
+2. On a page with a video, click the BoardSift toolbar icon to show the panel; click again to hide it. Hiding does not stop a scan; moving to another page does
 
 BoardSift runs only on tabs where you click its icon. After a full page load, click the icon again.
 
@@ -31,6 +32,7 @@ npm run typecheck
 npm test
 npm run build
 ```
+To try a local build, open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and select the `dist/` folder.
 
 ## Layout
 | File | Contents |
@@ -43,7 +45,9 @@ npm run build
 | `src/content/overlayUI.ts` | Floating panel, area selection, thumbnails |
 | `src/content/pdfExport.ts` | PDF contents, bookmarks, timestamps |
 | `src/license/licenseManager.ts` | Polar.sh license activation |
+| `src/license/freeQuota.ts` | Free plan: 1 export per lecture |
 | `src/background/serviceWorker.ts` | On-demand injection, storage, licensing |
+| `src/background/storeHandler.ts` | Frame storage requests and free plan locks |
 
 ## Licensing (Polar.sh)
 - Free: 1 free PDF export per lecture (up to 10 pages). A lecture is identified by its page address. After the free export, that lecture's captured pages can't be deleted or cleared, and can't be exported again without Pro. Pro: $9.99 one-time, unlimited exports and all pages
