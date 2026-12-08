@@ -40,7 +40,6 @@ header{position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px sol
 .btn:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:#CBD5E1}
 .btn.ghost:hover{border-color:var(--ink);background:var(--card)}
-.btn:disabled{background:#E2E8F0;border-color:#CBD5E1;color:#475569;cursor:not-allowed}
 .btn{font-family:inherit;line-height:1.65}
 .btn.large{min-height:52px;padding:13px 26px;font-size:16px}
 
@@ -161,8 +160,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:44px 0;fo
       <a href="#privacy">Privacy Policy</a>
       <a href="#terms">Terms &amp; Refunds</a>
     </nav>
-    <!-- Install buttons are disabled until the store listing is live. To enable, replace each <button data-store ...> with <a data-store class="..." href="STORE_URL"> and remove the "Coming soon" line. -->
-    <button type="button" class="btn" data-store disabled title="Coming soon to the Chrome Web Store">Add to Chrome — Free</button>
+    <a class="btn" data-store href="https://chromewebstore.google.com/detail/boardsift/pmdbmhcccmpdaklhaibigngghnlmnkai" target="_blank" rel="noopener">Add to Chrome — Free</a>
   </div>
 </header>
 
@@ -176,10 +174,10 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:44px 0;fo
     <h1>Turn Online Lecture Slides into Clean Study PDFs</h1>
     <p class="lead">BoardSift captures lecture slides and presentations from authorized online courses, webinars, and HTML5 web videos, then saves them as a tidy, timestamped PDF for your personal educational study.</p>
     <div class="actions">
-      <button type="button" class="btn large" data-store disabled title="Coming soon to the Chrome Web Store">Add to Chrome — Free</button>
+      <a class="btn large" data-store href="https://chromewebstore.google.com/detail/boardsift/pmdbmhcccmpdaklhaibigngghnlmnkai" target="_blank" rel="noopener">Add to Chrome — Free</a>
       <a class="btn large ghost" href="#features">See how it works</a>
     </div>
-    <p class="fine">Coming soon to the Chrome Web Store. 1 free PDF export per lecture (up to 10 pages), no account needed.</p>
+    <p class="fine">1 free PDF export per lecture (up to 10 pages), no account needed.</p>
 
     <figure class="mock">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Course player</span></div>
@@ -248,7 +246,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:44px 0;fo
           <li><svg aria-hidden="true"><use href="#check"/></svg>Review and delete captured pages before you export</li>
           <li><svg aria-hidden="true"><use href="#check"/></svg>1 free PDF export per lecture (up to 10 pages)</li>
         </ul>
-        <button type="button" class="btn ghost" data-store disabled title="Coming soon to the Chrome Web Store">Add to Chrome — Free</button>
+        <a class="btn ghost" data-store href="https://chromewebstore.google.com/detail/boardsift/pmdbmhcccmpdaklhaibigngghnlmnkai" target="_blank" rel="noopener">Add to Chrome — Free</a>
       </article>
       <article class="card plan pro">
         <span class="ribbon">Best Value</span>
@@ -260,12 +258,10 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:44px 0;fo
           <li><svg aria-hidden="true"><use href="#check"/></svg>Use on up to 3 personal devices</li>
           <li><svg aria-hidden="true"><use href="#check"/></svg>Release a device to move your license</li>
         </ul>
-        <!-- Disabled until the store listing is live. To enable, replace the button with:
-             <a class="btn" href="https://buy.polar.sh/polar_cl_uurWbJllFNXqK9ncd7l4YDbOSR5SK4iku2cgo0Y0zEi" target="_blank" rel="noopener">Get Pro Lifetime — $9.99</a> -->
-        <button type="button" class="btn" data-buy disabled title="Available when BoardSift launches">Get Pro Lifetime — $9.99</button>
+        <a class="btn" data-buy href="https://buy.polar.sh/polar_cl_uurWbJllFNXqK9ncd7l4YDbOSR5SK4iku2cgo0Y0zEi" target="_blank" rel="noopener">Get Pro Lifetime — $9.99</a>
       </article>
     </div>
-    <p class="under">Pro goes on sale when BoardSift launches in the Chrome Web Store. Payments are processed by Polar.sh, our merchant of record; applicable taxes may be added at checkout. After purchase, paste your license key into the BoardSift panel. “Lifetime” means a single payment with no renewal, for as long as BoardSift is offered.</p>
+    <p class="under">Payments are processed by Polar.sh, our merchant of record; applicable taxes may be added at checkout. After purchase, paste your license key into the BoardSift panel. “Lifetime” means a single payment with no renewal, for as long as BoardSift is offered.</p>
   </div>
 </section>
 
